@@ -71,7 +71,7 @@ const Icon = ({ name, className = "", variant, children }) => {
         >
           <path
             d="M20 6.5L9 17.5L4 12.5"
-            stroke="white"
+            stroke="blue"
             strokeWidth="1.6"
             strokeLinecap="round"
             strokeLinejoin="round"

@@ -13,7 +13,21 @@
     margin-bottom:  pxToRem(132);
   }
 }
-
+.landingPage-event{
+  flex-direction: row;
+    @media screen and (max-width: pxToRem(380)) {
+         flex-direction: column;
+  }
+  .landingPage-buttons{
+    margin-left: auto;
+    //border: 1px solid red;
+    flex-direction: row;
+     @media screen and (max-width: pxToRem(380)) {
+        flex-direction: column;
+        width: 100%;
+    }
+  } 
+}
 .content-cards {
   //border: 1px solid red;
   max-width: $max-width-lg;
@@ -55,7 +69,12 @@
     margin: 0 0 pxToRem(72) 0;
   }
 }
-
+.landingPageEventlist{
+    width: 100%;
+}
+.landingPageHeader{
+    width: 100%;
+}
 .eventcard-list {
   list-style: none;
   margin: 0;
@@ -79,5 +98,21 @@
     &:last-child {
       gap: 0;
     }  
+
+      .learnButton{
+
+          color: #566AD9;
+          background: #FFFFFF; 
+          white-space: nowrap;
+      }
+      .registerButton{
+          background: #566AD9;
+          color: #FFFFFF;
+          white-space: nowrap;
+
+      }
+
+
+
   }
 }

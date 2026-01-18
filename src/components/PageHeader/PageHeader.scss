@@ -19,6 +19,12 @@
     color: $color-white;
     text-align: center;
     font-size: pxToRem(48);
+     @include tablet {
+    font-size: pxToRem(48);
+  }
+    @media screen and (max-width: pxToRem(380)) {
+        font-size: pxToRem(40);
+    }
     font-style: normal;
     font-weight: 700;
     line-height: 1.2;
@@ -28,10 +34,24 @@
     color: $color-indigo-light;
     text-align: center;
     font-size: pxToRem(24);
+    @media screen and (max-width: pxToRem(380)) {
+        font-size: pxToRem(16);
+    }
     font-style: normal;
     font-weight: 600;
     line-height: 1.2;
     letter-spacing: pxToRem(-0.48);
     margin-top: pxToRem(16);
+    white-space: nowrap;
+     @media screen and (max-width: pxToRem(380)) {
+         white-space: wrap;
+    }
+  }
+}
+.page-header .page-header__title {
+    font-size: pxToRem(48);
+    @media screen and (max-width: pxToRem(380)){
+    font-size: pxToRem(40); 
+     white-space: nowrap;
   }
 }

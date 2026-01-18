@@ -1,4 +1,6 @@
 import "./Button.scss";
+import { Link } from "react-router-dom";
+
 
 const Button = ({
   type = "button",
@@ -15,9 +17,9 @@ const Button = ({
 
   if (isLink) {
     return (
-      <a to={to} className={combinedClassName} {...props}>
+      <Link to={to} className={combinedClassName} {...props}>
         {children}
-      </a>
+      </Link>
     );
   }
 

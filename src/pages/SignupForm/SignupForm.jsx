@@ -18,6 +18,7 @@ import {
 } from "../../utils/validation.js";
 import { formatDate } from "../../utils/date.js";
 import "./SignupForm.scss";
+import axios from "axios";
 
 const SignupForm = ({ events, attendees, setAttendees }) => {
   const { id } = useParams();
@@ -135,6 +136,12 @@ const SignupForm = ({ events, attendees, setAttendees }) => {
         return;
       }
     }
+    // checking if the person alrewady  select at least one event 
+     if (step === 1 && formData.attendingEvents.length === 0)
+       {
+        alert("Please select at least one event to continue singup.");
+        return;
+      }
     if (step < steps.length - 1) setStep((s) => s + 1);
   };
 
@@ -143,13 +150,55 @@ const SignupForm = ({ events, attendees, setAttendees }) => {
     else navigate("/");
   };
 
-  const handleSubmit = (e) => {
+
+// get all Attendees data From API
+const getAttendeesFromAPI = async () => {
+  try {
+    const response = await axios.get(
+      "https://unit-3-api-6b6268be0363.herokuapp.com/attendees",
+      {
+        params: {
+          api_key: "2" 
+        },
+      }
+    );
+
+    //console.log("=== API ATTENDEES DATA ===");
+    //console.log(response.data);
+
+    return response.data; // output all the jason data
+  } catch (error) {
+    console.error("Failed to fetch attendees:", error);
+    return [];
+  }
+};
+
+
+
+
+
+
+
+
+
+  const handleSubmit = async(e) => {
     e.preventDefault();
     if (step === steps.length - 1) {
+      //get all the input data and output
+       console.log("=== SUBMIT FORM DATA ===");
+      console.log(formData);
+
+      const attendees = await getAttendeesFromAPI();
+      console.log(attendees);
+
+      //const checkEmail= attendeesData.some(()=>)
+   
       const foundIndex = attendees.findIndex(
         (attendee) => attendee.email === formData.email
       );
       if (foundIndex === -1) {
+        setFormSubmitted(true);
+        navigate("/confirmation"); // never  sign up
         setAttendees([
           ...attendees,
           {
@@ -158,16 +207,31 @@ const SignupForm = ({ events, attendees, setAttendees }) => {
           },
         ]);
       } else {
+        console.log(attendees[foundIndex].attendingEvents );
+        console.log(events); 
+        navigate(`/eventlistpage/${formData.email}`);// already  sign up
+        //navigate(`/manage-events?email=${formData.email}`); //already  sign up
         const updated = attendees.map((attendee, i) =>
           i === foundIndex ? { ...attendee, ...formData } : attendee
         );
         setAttendees(updated);
       }
-      setFormSubmitted(true);
+
+      
     } else {
       goNext();
     }
   };
+
+
+
+
+
+
+
+
+
+
 
   const isStep0 = step === 0;
   const isStep0Valid =
@@ -182,6 +246,11 @@ const SignupForm = ({ events, attendees, setAttendees }) => {
     (!formData.phone || validatePhone(formData.phone));
   const nextDisabled = isStep0 ? !isStep0Valid : false;
 
+  //set signup-form step1 check box-1 state
+  const [step1Checkbox1, setStep1Checkbox1] = useState(false);
+
+  //set signup-form step1 check box-1 state
+  const [step1Checkbox2, setStep1Checkbox2] = useState(false);
   return (
     <div className="signup-form">
       <FormStepManager
@@ -193,6 +262,7 @@ const SignupForm = ({ events, attendees, setAttendees }) => {
         formSubmitted={formSubmitted}
         nextDisabled={nextDisabled}
       >
+        
         <FormSection title={steps[0]}>
           <>
             <Typography className="signup-form__description" variant="p">
@@ -281,6 +351,35 @@ const SignupForm = ({ events, attendees, setAttendees }) => {
                 error={!!errors.phone}
               />
             </FormField>
+        <div className="checkbox1">
+           <Checkbox
+              //id="step1Checkbox-1"
+              className = "step1Checkbox1"
+              checked={step1Checkbox1}
+              onChange={(e) => setStep1Checkbox1(e.target.checked)}
+              label={
+                <><span className="step1Checkbox__label">
+                  Save my details to make registering for future events easier.
+                  You can always edit these details later in your profile.</span>
+                </>
+              }
+            />
+        </div>
+        <div className="checkbox2">      
+        <Checkbox
+              //id="step1Checkbox-2"
+              className = "step1Checkbox2"
+              checked={step1Checkbox2}
+              onChange={(e) => setStep1Checkbox2(e.target.checked)}
+              label={
+                 <><span className="step1Checkbox__label">
+                  I want opt in to receive future marketing emails related to
+                  events I might be interested in.</span>
+                </>
+              }
+            />
+        </div>
+
           </>
         </FormSection>
         <FormSection title={steps[1]}>

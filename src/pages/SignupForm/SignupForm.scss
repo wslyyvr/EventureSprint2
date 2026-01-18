@@ -22,6 +22,21 @@
   &__p {
     margin-bottom: pxToRem(16);
   }
+.checkbox1,.checkbox2 {
+  //border: 1px solid red;
+  margin-bottom: pxToRem(16);
+  .checkbox {
+    margin-top: 0 !important; /* 强制覆盖 Checkbox 默认 margin */
+  }
+}
+ .step1Checkbox__label {
+    margin-top: pxToRem(16);
+    font-family: "Inter", sans-serif;  
+    font-weight: 400;       
+    font-style: normal;      
+    font-size: pxToRem(16);         
+    line-height: 140%;      
+  }
 }
 
 .event-list {

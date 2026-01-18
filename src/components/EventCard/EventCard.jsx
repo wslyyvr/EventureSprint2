@@ -4,23 +4,40 @@ import EventGraphic from "../../components/EventGraphic/EventGraphic.jsx";
 import Button from "../Button/Button.jsx";
 import "./EventCard.scss";
 
-const EventCard = ({title, date, time, description})=>{
+const EventCard = ({
+  title,
+  date, 
+  time, 
+  description,
+  firstButton, 
+  secondaryButton, 
+  eventClassName = "" ,
+  buttonsClassName = "" ,
+}) => {
   return(
-    <section className="Event">
-        <EventGraphic className="EventGraph"  date={date}/>
-        <div className="EventCard_Detail">
-          <h3>{title}</h3>
-          <p className="eventTime">{time}</p>
-          <p className="eventDetail">{description}</p>
-          <div className="Buttons">
-            <Button isLink={true} to="/learnmore"  className="learnButton">
-            Learn more
-            </Button>
-            <Button isLink={true} to="/signup" className="registerButton">
-            Register now
-            </Button>
-          </div>
+    <section className={`Event ${ eventClassName}`}>
+      <EventGraphic className="EventGraph" date={date} />
+      <div className="EventCard_Detail">
+        <h3>{title}</h3>
+        <p className="eventTime">{time}</p>
+        <p className="eventDetail">{description}</p>
+        <div className={`Buttons ${buttonsClassName}`}>
+          <Button
+            isLink={firstButton?.isLink || false}
+            to={firstButton?.to || "#"}
+            className={firstButton?.className || ""}
+          >
+            {firstButton?.label || ""}
+          </Button>
+          <Button
+            isLink={secondaryButton?.isLink || false}
+            to={secondaryButton?.to || "#"}
+            className={secondaryButton?.className || ""}
+          >
+             {secondaryButton?.label || ""}
+          </Button>
         </div>
+      </div>
     </section>
   )
 }

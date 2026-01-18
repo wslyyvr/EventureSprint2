@@ -8,26 +8,39 @@ import "./LandingPage.scss";
 
 
 const LandingPage = ({ events }) => {
-  
   return (
     <>
-      <EventList>
+ 
         <PageHeader className="landingPageHeader" title="Events">
           <List className="eventcard-list">
             {events.map((event) => (
               <ListItem key={event.id} className="eventcard-list__item">
-                <EventCard
-                  id={event.id}
-                  title={event.title}
-                  date={event.date}
-                  time={event.time}
-                  description={event.description}
+                  <EventCard
+                    id={event.id}
+                    title={event.title}
+                    date={event.date}
+                    time={event.time}
+                    description={event.description}
+                    eventClassName = "landingPage-event" 
+                    buttonsClassName = "landingPage-buttons" 
+                    firstButton={{
+                    label: "Learn more",
+                    to: "/learnmore" , 
+                    isLink: true,
+                    className: "learnButton"
+                  }}
+                  secondaryButton={{
+                    label: "Register now",
+                    to: "/signup", 
+                    isLink: true,
+                    className: "registerButton"
+                  }}
                 />
               </ListItem>
             ))}
           </List>
         </PageHeader>
-      </EventList>
+
       <section className="manage-events-section">
         <div className="content-cards">
           <ContentCard
@@ -35,7 +48,7 @@ const LandingPage = ({ events }) => {
             cardTitle="Attending an event?"
             description="Stay organized and in the loop. Check upcoming event registrations and view schedules, updates, and important info. Everything you need to know is all in one place."
             buttonText="View events"
-            buttonLink="/manage-events"
+            buttonLink="/eventlistPage"
           />
         </div>
       </section>

@@ -1,4 +1,6 @@
 @use "../../styles/variables" as *;
+@use "../../styles/functions" as *;
+@use "../../styles/mixins" as *;
 
 .button {
   display: inline-flex;
@@ -7,6 +9,9 @@
   text-decoration: none;
   padding: 0.5rem 2rem;
   font-size: 1rem;
+    @media screen and (max-width: pxToRem(380)) {
+        font-size: pxToRem(12);
+    }
   border-radius: $border-radius-md;
   font-weight: 600;
   border: 1px solid $color-indigo;

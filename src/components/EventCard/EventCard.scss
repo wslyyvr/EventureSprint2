@@ -2,15 +2,16 @@
 @use "../../styles/functions" as *;
 @use "../../styles/mixins" as *;
 .Event{
+    //if class namwe is empty will run next 2 lines
     display: flex;
-     flex-direction: row;
+   //flex-direction: row;
     @include desktop {
         flex-direction: row;
     }
     @include  tablet  {
         flex-direction: row;
     }
-    @media screen and (max-width: pxToRem(375)) {
+    @media screen and (max-width: pxToRem(380)) {
         flex-direction: column;
     }
 
@@ -25,22 +26,23 @@
     @include desktop {
         width: pxToRem(1024);
     }
-    @media screen and (max-width: pxToRem(375)) {
+    @media screen and (max-width: pxToRem(380)) {
         width: pxToRem(287);
   }
     height: auto;
     //border: 1px solid orange;
-    EventGraph{
+    .EventGraph{
         // margin-left:2.23%;
         margin-top:pxToRem(24);
-        height: pxToRem(16);
-        aspect-ratio: 1 / 1;  
+        //height: pxToRem(160);
+        //aspect-ratio: 1 / 1;  
         // margin-right: 0px;
         //border: 1px solid green;
     }
     .EventCard_Detail{
         display: flex;
         flex-direction: column;
+        
         gap: pxToRem(8);
         //height: auto;
         width: 100%; 
@@ -74,34 +76,25 @@
             line-height: 140%;
             letter-spacing: 0%;
             color:#757575;
-            //border: 1px solid red;
+            white-space: normal;      
+            overflow-wrap: break-word;
+            word-break: break-word;
         }
-        .Buttons{
+          .Buttons{
             display: flex;
-            flex-direction: row;
+            //margin-left: auto;
             @media screen and (max-width: pxToRem(375)) {
                 flex-direction: column;
             }
 
             gap:  pxToRem(16);
-            margin-left: auto;
-             @media screen and (max-width: pxToRem(375)) {
-                margin-right: auto;
-                margin-left: auto;
+            
+            //margin-left: auto;
+                @media screen and (max-width: pxToRem(375)) {
+                //margin-right: auto;
+                //margin-left: auto;
                 width:pxToRem(287);
             }
-
-            .learnButton{
-                color: #566AD9;
-                background: #FFFFFF; 
-                white-space: nowrap;
-            }
-            .registerButton{
-                background: #566AD9;
-                color: #FFFFFF;
-                white-space: nowrap;
-
-            }
-        }
-}
+        }      
+    }      
 }

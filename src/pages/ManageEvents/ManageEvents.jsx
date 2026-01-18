@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PageHeader from "../../components/PageHeader/PageHeader";
 import Form from "../../components/Form/Form.jsx";
 import FormField from "../../components/Form/FormField.jsx";
@@ -10,12 +10,73 @@ import ListItem from "../../components/List/ListItem.jsx";
 import { validateEmail } from "../../utils/validation.js";
 import Typography from "../../components/Typography/Typography.jsx";
 import "./ManageEvents.scss";
+import { useSearchParams } from "react-router-dom";
+import axios from "axios";
 
 const ManageEvents = ({ events, attendees, onUpdateAttendees }) => {
   const [searchEmail, setSearchEmail] = useState("");
   const [error, setError] = useState("");
   const [foundAttendee, setFoundAttendee] = useState(null);
   const [attendance, setAttendance] = useState({}); // { [eventId]: 'attending' | 'notAttending' }
+
+  const [searchParams] = useSearchParams();
+  const emailFromUrl = searchParams.get("email");
+
+  useEffect(() => {
+    if (emailFromUrl) {
+     setSearchEmail(emailFromUrl);
+      fetchAndSetAttendee(emailFromUrl);
+    }
+  }, [emailFromUrl]);
+
+  //input email to API and get data 
+  const fetchAndSetAttendee = async (email) => {
+    
+    // if (!validateEmail(email)) {
+    //   alert("Please input a valid email.");
+    //   setFoundAttendee(null);
+    //   setAttendance({});
+    //   return;
+    // }
+
+    try {
+      const response = await axios.get(
+        "https://unit-3-api-6b6268be0363.herokuapp.com/attendees",
+        { params: { api_key: "1" } }
+      );
+      console.log("in API");
+      const allAttendees = response.data;
+      const found = allAttendees.find((a) => a.email === email);
+
+      if (found) {
+        setFoundAttendee(found);
+       console.log(`found the email: ${found.email}`);
+        const att = {};
+        found.attendingEvents.forEach((eventId) => {
+          att[eventId] = "attending";
+        });
+        setAttendance(att);
+      } else {
+        setFoundAttendee(null);
+        setAttendance({});
+        alert(`No Event was signup by ${email}`);
+      }
+    } catch (err) {
+      console.error("error Infor:", err);
+      setFoundAttendee(null);
+      setAttendance({});
+    }
+  };
+
+
+
+
+
+
+
+
+
+
 
   // Handle input change and validate email
   const handleInputChange = (e) => {
@@ -27,6 +88,8 @@ const ManageEvents = ({ events, attendees, onUpdateAttendees }) => {
       setError("Please enter a valid email address.");
     } else {
       setError("");
+      console.log("in handleInputChange ");
+      fetchAndSetAttendee(value);
     }
   };
 
